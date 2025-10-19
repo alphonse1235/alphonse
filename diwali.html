@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali! The Festival of Lights</title>
+    
+    <!-- Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Lobster&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles --><style>
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a1a2e; /* Deep blue for a night sky feel */
+            height: 100%;
+        }
+        #main-page {
+             overflow-y: auto;
+             height: 100%;
+        }
+        #fireworks-page {
+            overflow: hidden;
+        }
+        .font-lobster {
+            font-family: 'Lobster', cursive;
+        }
+        .diya-glow {
+            animation: glow 2.5s infinite alternate;
+        }
+        .text-shadow-gold {
+            text-shadow: 0 0 5px #ffd700, 0 0 10px #ffd700, 0 0 15px #ff8c00;
+        }
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #fef08a, 0 0 10px #facc15, 0 0 15px #eab308;
+            }
+            to {
+                text-shadow: 0 0 10px #fef08a, 0 0 15px #facc15, 0 0 20px #eab308;
+            }
+        }
+        .card-bg {
+            background-color: rgba(46, 46, 68, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Fireworks and Celebration Page Styles */
+        #fireworks-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background-color: transparent; /* Make canvas transparent */
+        }
+        #greeting-container {
+            z-index: 3;
+        }
+       
+        .name-gradient {
+            background: linear-gradient(45deg, #fef08a, #facc15, #eab308, #ff8c00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        /* Floating Lanterns */
+        .lantern-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .lantern {
+            position: absolute;
+            bottom: -200px;
+            width: 60px;
+            height: 90px;
+            background: radial-gradient(circle at 50% 50%, #fef08a, #ffc700);
+            border-radius: 45% 45% 30% 30% / 60% 60% 40% 40%;
+            box-shadow: 0 0 20px #ffc700, 0 0 40px #ff8c00;
+            animation: floatUp 20s linear infinite;
+        }
+
+        .lantern::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            height: 5px;
+            background: #a16207;
+            border-radius: 2px;
+        }
+
+        .lantern:nth-child(1) { left: 10%; animation-duration: 25s; animation-delay: 0s; }
+        .lantern:nth-child(2) { left: 25%; animation-duration: 18s; animation-delay: 5s; width: 80px; height: 120px; }
+        .lantern:nth-child(3) { left: 50%; animation-duration: 22s; animation-delay: 10s; }
+        .lantern:nth-child(4) { left: 70%; animation-duration: 15s; animation-delay: 2s; width: 70px; height: 105px; }
+        .lantern:nth-child(5) { left: 85%; animation-duration: 28s; animation-delay: 8s; }
+
+        @keyframes floatUp {
+            0% {
+                bottom: -200px;
+                transform: translateX(0) scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateX(20px) scale(1.1);
+            }
+            100% {
+                bottom: 110%;
+                transform: translateX(-20px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Greeting Animation */
+        .animate-greeting {
+            opacity: 0;
+            animation: fadeInScaleUp 1.5s 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeInScaleUp {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <!-- Main Page Content (visible by default) --><div id="main-page" class="h-full">
+         <!-- Background Decoration --><div class="absolute top-0 left-0 w-full h-full z-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-yellow-500 rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-orange-500 rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-pulse animation-delay-2000"></div>
+            <div class="absolute top-10 right-10 w-72 h-72 bg-red-500 rounded-full mix-blend-screen filter blur-3xl opacity-10 animate-pulse animation-delay-4000"></div>
+        </div>
+        <div class="relative z-10">
+            <!-- Header Section --><header class="text-center py-12 border-b-2 border-yellow-500/30">
+                <h1 class="font-lobster text-6xl md:text-8xl text-yellow-300 diya-glow">The Story of Diwali</h1>
+                <p class="text-xl md:text-2xl text-orange-200 mt-4">Discover the Festival of Lights</p>
+            </header>
+
+            <!-- Main Content --><main class="container mx-auto px-6 py-12">
+
+                <!-- Countdown Timer Section --><section id="countdown-section" class="mb-16 text-center">
+                    <h2 class="text-4xl font-bold text-orange-400 mb-6 text-shadow-gold">The Celebration Begins In</h2>
+                    <div id="countdown-timer" class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
+                        <!-- Timer content injected by JS --></div>
+                    <div id="celebration-message" class="hidden text-5xl font-bold text-yellow-300 mt-8 diya-glow">
+                        Happy Diwali! The celebrations have begun!
+                    </div>
+                </section>
+
+                <!-- Join the Celebration Section --><section class="mb-16 card-bg rounded-2xl p-8 shadow-2xl text-center">
+                    <h2 class="text-3xl font-bold text-orange-400 mb-6">Join the Celebration!</h2>
+                    <p class="text-lg text-gray-300 mb-6">Enter your name to light up the sky!</p>
+                    <form id="celebration-form" class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <input type="text" id="name-input" placeholder="Enter your name" class="w-full sm:w-1/2 bg-gray-700/50 text-white placeholder-gray-400 border border-yellow-500/30 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition">
+                        <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-3 px-6 rounded-lg transition-colors duration-300 transform hover:scale-105">Enter to the Celebration</button>
+                    </form>
+                    <div id="error-message" class="mt-4 text-red-400 font-semibold h-6"></div>
+                </section>
+
+                <!-- About & History Sections --><section class="mb-16 card-bg rounded-2xl p-8 shadow-2xl">
+                    <h2 class="text-3xl font-bold text-orange-400 mb-4 border-l-4 border-yellow-500 pl-4">What is Diwali?</h2>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        Diwali, also known as Deepavali, is a five-day festival of lights, celebrated by millions of Hindus, Sikhs, and Jains across the world. The festival signifies the victory of light over darkness, good over evil, and knowledge over ignorance. Celebrations include illuminating homes and temples with diyas (oil lamps) and candles, decorating floors with intricate rangoli designs, sharing sweets and gifts with family and friends, and lighting fireworks.
+                    </p>
+                </section>
+                <section class="mb-16 card-bg rounded-2xl p-8 shadow-2xl">
+                    <h2 class="text-3xl font-bold text-orange-400 mb-4 border-l-4 border-yellow-500 pl-4">The History of Diwali</h2>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        The most widely known story associated with Diwali is the return of Lord Rama, his wife Sita, and his brother Lakshmana to their kingdom of Ayodhya after 14 years in exile and defeating the demon king Ravana. The people of Ayodhya lit rows of diyas to illuminate their path and celebrate their triumphant return. For Sikhs, Diwali commemorates Bandi Chhor Divas, marking the release of Guru Hargobind from prison. For Jains, it marks the anniversary of Lord Mahavira's attainment of moksha, or spiritual liberation.
+                    </p>
+                </section>
+
+            </main>
+            
+            <footer class="text-center py-8 mt-12 border-t-2 border-yellow-500/30">
+                <p class="text-gray-400">May the divine light of Diwali spread into your life peace, prosperity, and happiness.</p>
+                <p class="font-lobster text-2xl text-yellow-400 mt-2">Happy Diwali</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Fireworks Page (hidden by default) --><div id="fireworks-page" class="hidden fixed top-0 left-0 w-full h-full">
+         <!-- Background Decoration --><div class="absolute top-0 left-0 w-full h-full z-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-yellow-500 rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-orange-500 rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-pulse animation-delay-2000"></div>
+            <div class="absolute top-10 right-10 w-72 h-72 bg-red-500 rounded-full mix-blend-screen filter blur-3xl opacity-10 animate-pulse animation-delay-4000"></div>
+        </div>
+
+        <div class="lantern-container">
+            <div class="lantern"></div>
+            <div class="lantern"></div>
+            <div class="lantern"></div>
+            <div class="lantern"></div>
+            <div class="lantern"></div>
+        </div>
+
+        <canvas id="fireworks-canvas"></canvas>
+
+        <div id="greeting-container" class="absolute text-center w-full top-[15%] px-4 flex flex-col items-center">
+            <h1 class="text-4xl md:text-6xl text-yellow-300 font-lobster animate-greeting">Happy Diwali</h1>
+            <p id="fireworks-name" class="name-gradient text-3xl md:text-5xl mt-4 h-12 font-bold animate-greeting" style="animation-delay: 0.3s;"></p>
+        </div>
+        
+        <button id="show-btn" class="absolute top-4 right-4 z-20 bg-red-600 hover:bg-red-700 text-white font-bold p-2 rounded-full w-12 h-12 flex items-center justify-center shadow-lg transition transform hover:scale-110" title="Start 30s fireworks show">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5V3M12 19v2M5 12H3M19 12h2M7.05 7.05l-1.414-1.414M16.95 16.95l1.414 1.414M7.05 16.95l-1.414 1.414M16.95 7.05l1.414-1.414" />
+            </svg>
+        </button>
+
+        <div id="bottom-controls" class="absolute text-center w-full bottom-8 z-10 px-4">
+            <p class="text-gray-300 text-lg mb-4">Tap to create fireworks & press red for surprise</p>
+             <button id="share-btn" class="bg-green-500/80 hover:bg-green-600/80 backdrop-blur-sm text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 transform hover:scale-105">
+                Share the Celebration
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- PAGE ELEMENTS ---
+            const mainPage = document.getElementById('main-page');
+            const fireworksPage = document.getElementById('fireworks-page');
+            const celebrationForm = document.getElementById('celebration-form');
+            const nameInput = document.getElementById('name-input');
+            const errorMessage = document.getElementById('error-message');
+            const fireworksName = document.getElementById('fireworks-name');
+            const shareBtn = document.getElementById('share-btn');
+
+            // --- PAGE NAVIGATION ---
+            celebrationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = nameInput.value.trim();
+                if (name) {
+                    fireworksName.textContent = `${name.toUpperCase()}!`; // Convert to uppercase here
+                    errorMessage.textContent = '';
+                    mainPage.classList.add('hidden');
+                    fireworksPage.classList.remove('hidden');
+                } else {
+                    errorMessage.textContent = 'Please enter a name!';
+                    setTimeout(() => { errorMessage.textContent = '' }, 3000);
+                }
+            });
+
+            // --- SHARE FUNCTIONALITY ---
+            shareBtn.addEventListener('click', async () => {
+                const shareData = {
+                    title: 'Happy Diwali!',
+                    text: 'Join me in celebrating the Festival of Lights with this interactive fireworks website!',
+                    url: window.location.href
+                };
+
+                if (navigator.share) {
+                    try {
+                        await navigator.share(shareData);
+                    } catch (err) {
+                        console.error('Share failed:', err);
+                    }
+                } else {
+                    // Fallback for browsers that don't support navigator.share
+                    const dummy = document.createElement('textarea');
+                    document.body.appendChild(dummy);
+                    dummy.value = window.location.href;
+                    dummy.select();
+                    try {
+                        document.execCommand('copy');
+                    } catch (err) {
+                       console.error('Failed to copy link.');
+                    }
+                    document.body.removeChild(dummy);
+                }
+            });
+            
+            // --- Countdown Timer ---
+            const diwaliDate = new Date("Oct 21, 2025 00:00:00").getTime();
+            const countdownElement = document.getElementById('countdown-timer');
+            const countdownSection = document.getElementById('countdown-section');
+            const celebrationMessage = document.getElementById('celebration-message');
+
+            const timer = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = diwaliDate - now;
+
+                if (distance < 0) {
+                    clearInterval(timer);
+                    countdownSection.style.display = 'none';
+                    celebrationMessage.classList.remove('hidden');
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                countdownElement.innerHTML = `
+                    <div class="countdown-box p-4 rounded-lg shadow-lg"><div class="text-4xl md:text-6xl font-bold text-yellow-300">${days}</div><div class="text-sm text-orange-200">Days</div></div>
+                    <div class="countdown-box p-4 rounded-lg shadow-lg"><div class="text-4xl md:text-6xl font-bold text-yellow-300">${hours}</div><div class="text-sm text-orange-200">Hours</div></div>
+                    <div class="countdown-box p-4 rounded-lg shadow-lg"><div class="text-4xl md:text-6xl font-bold text-yellow-300">${minutes}</div><div class="text-sm text-orange-200">Minutes</div></div>
+                    <div class="countdown-box p-4 rounded-lg shadow-lg"><div class="text-4xl md:text-6xl font-bold text-yellow-300">${seconds}</div><div class="text-sm text-orange-200">Seconds</div></div>
+                `;
+            }, 1000);
+            
+            // --- FIREWORKS SCRIPT ---
+            initFireworks();
+        });
+
+        function initFireworks() {
+            const canvas = document.getElementById('fireworks-canvas');
+            const ctx = canvas.getContext('2d');
+            const showBtn = document.getElementById('show-btn');
+            const bottomControls = document.getElementById('bottom-controls');
+            let fireworks = [];
+            let particles = [];
+            let isMouseDown = false;
+            
+            let isShowRunning = false;
+            let showInterval;
+            let showTimeout;
+
+            const startIconSVG = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5V3M12 19v2M5 12H3M19 12h2M7.05 7.05l-1.414-1.414M16.95 16.95l1.414 1.414M7.05 16.95l-1.414 1.414M16.95 7.05l1.414-1.414" /></svg>`;
+            const stopIconSVG = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>`;
+
+            function setCanvasSize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            setCanvasSize();
+            window.addEventListener('resize', setCanvasSize);
+
+            function random(min, max) { return Math.random() * (max - min) + min; }
+
+            function Firework(sx, sy, tx, ty) {
+                this.x = sx; this.y = sy; this.sx = sx; this.sy = sy; this.tx = tx; this.ty = ty;
+                this.distanceToTarget = Math.sqrt(Math.pow(tx - sx, 2) + Math.pow(ty - sy, 2));
+                this.distanceTraveled = 0;
+                this.coordinates = []; this.coordinateCount = 3;
+                while (this.coordinateCount--) { this.coordinates.push([this.x, this.y]); }
+                this.angle = Math.atan2(ty - sy, tx - sx);
+                this.speed = 4; this.acceleration = 1.06; this.brightness = random(50, 70);
+            }
+
+            Firework.prototype.update = function(index) {
+                this.coordinates.pop(); this.coordinates.unshift([this.x, this.y]);
+                this.speed *= this.acceleration;
+                let vx = Math.cos(this.angle) * this.speed; let vy = Math.sin(this.angle) * this.speed;
+                this.distanceTraveled = Math.sqrt(Math.pow(this.x - this.sx, 2) + Math.pow(this.y - this.sy, 2));
+                if (this.distanceTraveled >= this.distanceToTarget) {
+                    createParticles(this.tx, this.ty);
+                    fireworks.splice(index, 1);
+                } else {
+                    this.x += vx; this.y += vy;
+                }
+            };
+
+            Firework.prototype.draw = function() {
+                ctx.beginPath();
+                ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+                ctx.lineTo(this.x, this.y);
+                ctx.strokeStyle = `hsl(${random(0, 360)}, 100%, ${this.brightness}%)`;
+                ctx.stroke();
+            };
+
+            function Particle(x, y) {
+                this.x = x; this.y = y; this.coordinates = []; this.coordinateCount = 5;
+                while (this.coordinateCount--) { this.coordinates.push([this.x, this.y]); }
+                this.angle = random(0, Math.PI * 2); this.speed = random(2, 12);
+                this.friction = 0.95; this.gravity = 1.2; this.hue = random(0, 360);
+                this.brightness = random(50, 80); this.alpha = 1; this.decay = random(0.015, 0.03);
+            }
+
+            Particle.prototype.update = function(index) {
+                this.coordinates.pop(); this.coordinates.unshift([this.x, this.y]);
+                this.speed *= this.friction;
+                this.x += Math.cos(this.angle) * this.speed;
+                this.y += Math.sin(this.angle) * this.speed + this.gravity;
+                this.alpha -= this.decay;
+                if (this.alpha <= this.decay) { particles.splice(index, 1); }
+            };
+
+            Particle.prototype.draw = function() {
+                ctx.beginPath();
+                ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+                ctx.lineTo(this.x, this.y);
+                ctx.strokeStyle = `hsla(${this.hue}, 100%, ${this.brightness}%, ${this.alpha})`;
+                ctx.stroke();
+            };
+
+            function createParticles(x, y) {
+                let particleCount = 40;
+                while (particleCount--) { particles.push(new Particle(x, y)); }
+            }
+            
+            function launch(e) {
+                if (isShowRunning) return; // Don't allow manual launch during show
+                e.preventDefault();
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                if (typeof clientX === 'undefined') return;
+                const x = clientX - rect.left;
+                const y = clientY - rect.top;
+                fireworks.push(new Firework(canvas.width / 2, canvas.height, x, y));
+            }
+
+            // --- FIREWORKS SHOW ---
+            function autoLaunchFirework() {
+                const tx = random(canvas.width * 0.1, canvas.width * 0.9);
+                const ty = random(canvas.height * 0.1, canvas.height * 0.5);
+                fireworks.push(new Firework(canvas.width / 2, canvas.height, tx, ty));
+            }
+
+            function stopFireworksShow() {
+                clearInterval(showInterval);
+                clearTimeout(showTimeout);
+                isShowRunning = false;
+                showBtn.innerHTML = startIconSVG;
+                showBtn.title = 'Start 30s fireworks show';
+                bottomControls.style.display = 'block';
+            }
+
+            function startFireworksShow() {
+                isShowRunning = true;
+                showBtn.innerHTML = stopIconSVG;
+                showBtn.title = 'Stop fireworks show';
+                bottomControls.style.display = 'none';
+
+                showInterval = setInterval(autoLaunchFirework, 100); // More fireworks!
+
+                showTimeout = setTimeout(stopFireworksShow, 30000); // 30 seconds
+            }
+
+            showBtn.addEventListener('click', () => {
+                if (isShowRunning) {
+                    stopFireworksShow();
+                } else {
+                    startFireworksShow();
+                }
+            });
+
+            canvas.addEventListener('mousedown', (e) => { isMouseDown = true; launch(e); });
+            canvas.addEventListener('touchstart', (e) => { isMouseDown = true; launch(e); });
+            canvas.addEventListener('mousemove', (e) => { if(isMouseDown) launch(e); });
+            canvas.addEventListener('touchmove', (e) => { if(isMouseDown) launch(e); });
+            canvas.addEventListener('mouseup', () => isMouseDown = false);
+            canvas.addEventListener('touchend', () => isMouseDown = false);
+            canvas.addEventListener('mouseleave', () => isMouseDown = false);
+
+            function loop() {
+                requestAnimationFrame(loop);
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.fillStyle = 'rgba(26, 26, 46, 0.25)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.globalCompositeOperation = 'lighter';
+                
+                let i = fireworks.length;
+                while (i--) { fireworks[i].draw(); fireworks[i].update(i); }
+                let j = particles.length;
+                while (j--) { particles[j].draw(); particles[j].update(j); }
+            }
+            loop();
+        }
+    </script>
+</body>
+</html>
+
